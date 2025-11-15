@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviation Terminology Quiz - Caribbean Airlines</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #aa4499, #DC322B);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            margin: 20px 0;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #aa4499;
+        }
+        
+        h1 {
+            color: #aa4499;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            color: #DC322B;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .quiz-intro {
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #444;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #aa4499;
+        }
+        
+        .progress-container {
+            margin-bottom: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #F0D309;
+            border-radius: 6px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #aa4499;
+            line-height: 1.5;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 15px;
+            background-color: #fff;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .option:hover {
+            background-color: #f0f0f0;
+            border-color: #aa4499;
+        }
+        
+        .option.selected {
+            background-color: #aa4499;
+            color: white;
+            border-color: #aa4499;
+        }
+        
+        .option.correct {
+            background-color: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+        
+        .option.incorrect {
+            background-color: #DC322B;
+            color: white;
+            border-color: #DC322B;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .feedback.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #DC322B;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background-color: #aa4499;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:hover {
+            background-color: #8a357a;
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button:disabled {
+            background-color: #a0a0a0;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-container {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        
+        .result-title {
+            font-size: 2rem;
+            color: #aa4499;
+            margin-bottom: 20px;
+        }
+        
+        .score {
+            font-size: 3rem;
+            color: #DC322B;
+            margin: 20px 0;
+        }
+        
+        .result-message {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .category-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .category-score {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-name {
+            font-weight: 600;
+            color: #aa4499;
+            margin-bottom: 5px;
+        }
+        
+        .category-progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .category-progress {
+            height: 100%;
+            background-color: #F0D309;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Aviation Terminology Quiz</h1>
+            <p class="subtitle">Caribbean Airlines Focus - Based on Swissport Training Material</p>
+        </header>
+        
+        <div class="quiz-intro">
+            <p>This quiz covers aviation terminology relevant to Caribbean Airlines operations, based on the Swissport Aviation Terminology Booklet.</p>
+            <p>You'll receive immediate feedback after answering each question!</p>
+        </div>
+        
+        <div class="stats">
+            <div class="question-count">Question: <span id="current-question">1</span> of <span id="total-questions">20</span></div>
+            <div class="score-display">Score: <span id="current-score">0</span></div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-info">
+                <span>Quiz Progress</span>
+                <span><span id="progress-percent">0</span>%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="quiz-progress"></div>
+            </div>
+        </div>
+        
+        <div class="question-container">
+            <div class="question-text" id="question-text">Loading question...</div>
+            <div class="options-container" id="options-container">
+                <!-- Options will be inserted here by JavaScript -->
+            </div>
+            <div class="feedback" id="feedback"></div>
+        </div>
+        
+        <div class="navigation">
+            <button id="prev-btn" disabled>Previous</button>
+            <button id="next-btn">Next Question</button>
+            <button id="submit-btn" style="display: none;">Submit Quiz</button>
+        </div>
+        
+        <div class="result-container" id="result-container">
+            <h2 class="result-title">Quiz Completed!</h2>
+            <div class="score" id="final-score">0%</div>
+            <p class="result-message" id="result-message"></p>
+            <button id="restart-btn">Take Quiz Again</button>
+            
+            <div class="category-breakdown" id="category-breakdown">
+                <!-- Category breakdown will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive question pool covering ALL codes and terms from the PDF
+        const questionPool = [
+            // IATA Airport Codes - ALL from PDF page 8
+            {
+                category: "IATA Airport Codes",
+                question: "What is the IATA code for Piarco International Airport in Port of Spain?",
+                options: ["POS", "PTI", "PIA", "SPA"],
+                answer: "POS"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "An aircraft is arriving from 'MBJ'. From which city is it arriving?",
+                options: ["Montego Bay", "Mumbai", "Manila", "Morocco"],
+                answer: "Montego Bay"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which airport has the code 'SDQ'?",
+                options: ["San Diego", "Santo Domingo", "Sydney", "São Paulo"],
+                answer: "Santo Domingo"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "If a passenger is checking in for a flight to 'TAB', where are they going?",
+                options: ["Tabriz, Iran", "Tobago", "Taipei, Taiwan", "Tabernacle, St. Kitts"],
+                answer: "Tobago"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "The code 'ANU' corresponds to which destination?",
+                options: ["Antigua", "Anna, Texas", "Anhui, China", "Antananarivo, Madagascar"],
+                answer: "Antigua"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "A baggage tag is marked for 'GND'. To which island will the bag be sent?",
+                options: ["Grenada", "Guernsey", "Greenland", "Grand Cayman"],
+                answer: "Grenada"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which of these cities is served by the airport code 'KIN'?",
+                options: ["Kingston, Jamaica", "Kinshasa, Congo", "Kingstown, St. Vincent", "Kimberly, South Africa"],
+                answer: "Kingston, Jamaica"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "A flight is scheduled to depart for 'SXM'. Where is it going?",
+                options: ["St. Maarten", "São Miguel, Azores", "Siem Reap, Cambodia", "Seville, Spain"],
+                answer: "St. Maarten"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "What is the IATA code for Curaçao?",
+                options: ["CUR", "CUA", "CCR", "CUN"],
+                answer: "CUR"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "A cargo manifest lists 'PBM' as the origin. Which city is this?",
+                options: ["Paramaribo, Suriname", "Puebla, Mexico", "Penang, Malaysia", "Palm Beach, Florida"],
+                answer: "Paramaribo, Suriname"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which of these is the code for George F. L. Charles Airport?",
+                options: ["SLU", "GFLC", "GFL", "FGL"],
+                answer: "SLU"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "The code 'BGI' refers to an airport in which country?",
+                options: ["Barbados", "Bangladesh", "Bulgaria", "Belgium"],
+                answer: "Barbados"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which Caribbean destination has the code 'SKB'?",
+                options: ["St. Kitts", "St. Barths", "St. Croix", "St. Martin"],
+                answer: "St. Kitts"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "A flight is arriving from 'AMS'. From which city is it arriving?",
+                options: ["Amsterdam", "Amman", "Athens", "Atlanta"],
+                answer: "Amsterdam"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which airport is represented by the code 'JFK'?",
+                options: ["New York", "Jakarta", "Johannesburg", "Jerusalem"],
+                answer: "New York"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "The code 'MIA' refers to which major US airport?",
+                options: ["Miami", "Milwaukee", "Memphis", "Minneapolis"],
+                answer: "Miami"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Where is a passenger flying if their ticket says 'MCO'?",
+                options: ["Orlando", "Macau", "Moscow", "Melbourne"],
+                answer: "Orlando"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which US city is associated with the code 'IAH'?",
+                options: ["Houston, Texas", "Iowa City, Iowa", "Indianapolis, Indiana", "Iasi, Romania"],
+                answer: "Houston, Texas"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "The code 'FLL' represents which Florida airport?",
+                options: ["Fort Lauderdale", "Florida Lakes", "Fort Liberty", "Florida International"],
+                answer: "Fort Lauderdale"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "What is the IATA code for Toronto, Canada?",
+                options: ["YYZ", "TOR", "TRT", "YTO"],
+                answer: "YYZ"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which airport uses the code 'SVD'?",
+                options: ["St. Vincent", "St. Davids", "Savaneta", "Stavanger"],
+                answer: "St. Vincent"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "What is the IATA code for Havana, Cuba?",
+                options: ["HAV", "HAB", "HVA", "HVN"],
+                answer: "HAV"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which airport is represented by the code 'CCS'?",
+                options: ["Caracas, Venezuela", "Carcassonne, France", "Cochin, India", "Cork, Ireland"],
+                answer: "Caracas, Venezuela"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "What is the IATA code for Fort-de-France?",
+                options: ["FDF", "FDB", "FTF", "FDM"],
+                answer: "FDF"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which airport uses the code 'EIS'?",
+                options: ["Tortola", "Eindhoven", "Eilat", "Eisenach"],
+                answer: "Tortola"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "What is the IATA code for Ogle, Georgetown?",
+                options: ["OGL", "OGG", "OGE", "OGT"],
+                answer: "OGL"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which airport is represented by the code 'NAS'?",
+                options: ["Nassau", "Nashville", "Nassau County", "Nairobi"],
+                answer: "Nassau"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "What is the IATA code for San Juan, Puerto Rico?",
+                options: ["SJU", "SJN", "SJA", "SJQ"],
+                answer: "SJU"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which airport uses the code 'DOM'?",
+                options: ["Dominica", "Dominion", "Domodedovo", "Doncaster"],
+                answer: "Dominica"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "What is the IATA code for Newark, New Jersey?",
+                options: ["EWR", "NWK", "NEW", "NJR"],
+                answer: "EWR"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which airport is represented by the code 'GEO'?",
+                options: ["Georgetown, Guyana", "George, South Africa", "Georgetown, SC", "Georgetown, TX"],
+                answer: "Georgetown, Guyana"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "What is the IATA code for Panama City?",
+                options: ["PTY", "PCY", "PCM", "PNC"],
+                answer: "PTY"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "Which airport uses the code 'PTP'?",
+                options: ["Guadeloupe", "Pattaya", "Port-au-Prince", "Pietrapaola"],
+                answer: "Guadeloupe"
+            },
+            {
+                category: "IATA Airport Codes",
+                question: "What is the IATA code for London Gatwick?",
+                options: ["LGW", "LON", "GTW", "LDN"],
+                answer: "LGW"
+            },
+            
+            // IATA Airline Codes - ALL from PDF page 8
+            {
+                category: "IATA Airline Codes",
+                question: "What is the IATA airline code for Caribbean Airlines?",
+                options: ["BW", "CA", "CL", "CB"],
+                answer: "BW"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "Which airline uses the code 'F9'?",
+                options: ["Frontier", "Flybe", "Finnair", "Fiji Airways"],
+                answer: "Frontier"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "What is the IATA code for LIAT?",
+                options: ["LI", "LT", "LA", "LIA"],
+                answer: "LI"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "Which airline is represented by the code 'AC'?",
+                options: ["Air Canada", "Air China", "Air Caledonia", "Air Caribbean"],
+                answer: "Air Canada"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "What is the IATA code for Jet Blue?",
+                options: ["B6", "JB", "JBU", "JET"],
+                answer: "B6"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "Which airline uses the code 'AF'?",
+                options: ["Air France", "Air Florida", "Air Fiji", "Air Finland"],
+                answer: "Air France"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "What is the IATA code for American Airlines?",
+                options: ["AA", "AM", "ANA", "AAL"],
+                answer: "AA"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "Which airline is represented by the code 'UA'?",
+                options: ["United Airlines", "Ukraine International", "Union Air", "Uganda Airlines"],
+                answer: "United Airlines"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "What is the IATA code for Virgin Atlantic?",
+                options: ["VS", "VA", "VIR", "VAA"],
+                answer: "VS"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "Which airline uses the code 'KL'?",
+                options: ["KLM", "Korean Air", "Kuwait Airways", "Kenya Airways"],
+                answer: "KLM"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "What is the IATA code for Rutaca?",
+                options: ["5R", "RU", "RUT", "RTA"],
+                answer: "5R"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "Which airline is represented by the code 'VN'?",
+                options: ["Venezolana", "Vietnam Airlines", "Vanguard", "Virgin Nigeria"],
+                answer: "Venezolana"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "What is the IATA code for Copa Airlines?",
+                options: ["CM", "CP", "COPA", "CA"],
+                answer: "CM"
+            },
+            {
+                category: "IATA Airline Codes",
+                question: "Which airline uses the code 'BA'?",
+                options: ["British Airways", "Bangladesh Airlines", "Biman Air", "Bahamas Air"],
+                answer: "British Airways"
+            },
+            
+            // AIRIMP Codes - ALL 52 codes from PDF pages 12-13
+            {
+                category: "AIRIMP Codes",
+                question: "What does the AIRIMP code 'PAX' stand for?",
+                options: ["Passengers", "Package", "Parcel", "Priority"],
+                answer: "Passengers"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "In aviation communications, what does 'ETA' mean?",
+                options: ["Estimated Time of Arrival", "Expected to Arrive", "Estimated Taxiing Allowance", "Eastern Time America"],
+                answer: "Estimated Time of Arrival"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of the code 'ETD'?",
+                options: ["Estimated Time of Departure", "Expected to Depart", "Eastern Time Division", "Estimated Taxiing Duration"],
+                answer: "Estimated Time of Departure"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "If a message contains 'UMNR', what special passenger category is being referenced?",
+                options: ["Unaccompanied Minor", "Underage Military Recruit", "Urgent Medical Needs Required", "Unaccompanied Mail Not Received"],
+                answer: "Unaccompanied Minor"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does the code 'WCHR' indicate?",
+                options: ["Wheelchair - assist to/from aircraft", "Wheelchair - totally immobile", "Wheelchair - assist on steps", "Wheelchair - reserved"],
+                answer: "Wheelchair - assist to/from aircraft"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "In aviation terminology, what does 'STD' stand for?",
+                options: ["Scheduled Time of Departure", "Standard Time Differential", "Scheduled to Depart", "Standard Terminal Departure"],
+                answer: "Scheduled Time of Departure"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'BLND' in AIRIMP codes?",
+                options: ["Blind passenger", "Blended flight", "Bilingual needed", "Baggage loaded next day"],
+                answer: "Blind passenger"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "If a passenger has 'MAAS' on their record, what service do they require?",
+                options: ["Meet and Assist", "Medical Assistance on Standby", "Meal and Accommodation Service", "Multiple Assistance and Support"],
+                answer: "Meet and Assist"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does the code 'DHC' refer to?",
+                options: ["Dead Head Crew", "Delayed Handling Cargo", "Direct Helicopter Connection", "Domestic Handling Charge"],
+                answer: "Dead Head Crew"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "In aviation communications, what does 'FIM' stand for?",
+                options: ["Flight Interruption Manifest", "Flight Information Manual", "Final Inspection Message", "Fuel Inventory Management"],
+                answer: "Flight Interruption Manifest"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'AVIH'?",
+                options: ["Live animal in hold", "Available in hold", "Aviation health", "Average inventory handling"],
+                answer: "Live animal in hold"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "If a message contains 'STCR', what special requirement is indicated?",
+                options: ["Stretcher", "Special transport container required", "Standard cargo rate", "Security check required"],
+                answer: "Stretcher"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'MCT' stand for in airline operations?",
+                options: ["Minimum Connection Time", "Maximum Cargo Tonnage", "Minimum Check-in Time", "Maximum Cabin Temperature"],
+                answer: "Minimum Connection Time"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "In AIRIMP codes, what does 'HUM' refer to?",
+                options: ["Human remains", "Humidity control", "Human resources management", "Hazardous unusable material"],
+                answer: "Human remains"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'RGDS' in aviation messages?",
+                options: ["Regards", "Registered documents", "Regional ground services", "Required ground staff"],
+                answer: "Regards"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does the AIRIMP code 'A/C' stand for?",
+                options: ["Aircraft", "Air conditioning", "Air cargo", "Air corridor"],
+                answer: "Aircraft"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'ATA' in aviation communications?",
+                options: ["Actual Time of Arrival", "Air Transport Association", "Air Traffic Administration", "Aircraft Technical Assessment"],
+                answer: "Actual Time of Arrival"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'ATC' stand for?",
+                options: ["Air Traffic Control", "Air Transport Committee", "Aircraft Technical Control", "Aviation Traffic Center"],
+                answer: "Air Traffic Control"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'ATD'?",
+                options: ["Actual Time of Departure", "Air Transport Department", "Aircraft Technical Data", "Aviation Training Division"],
+                answer: "Actual Time of Departure"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'TTCAA' stand for?",
+                options: ["Trinidad and Tobago Civil Aviation Authority", "Trinidad and Tobago Customs and Aviation Authority", "Trinidad and Tobago Commercial Aviation Administration", "Trinidad and Tobago Civil Air Authority"],
+                answer: "Trinidad and Tobago Civil Aviation Authority"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'CIP'?",
+                options: ["Commercial Important Person", "Check-in Procedure", "Cargo Inspection Protocol", "Cabin Interior Panel"],
+                answer: "Commercial Important Person"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'CANX' mean in airline communications?",
+                options: ["Cancelled", "Canopy extension", "Cargo annex", "Cabin auxiliary"],
+                answer: "Cancelled"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'DCS'?",
+                options: ["Departure Control System", "Data Communication System", "Document Control System", "Digital Cabin System"],
+                answer: "Departure Control System"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'GMT' stand for?",
+                options: ["Greenwich Mean Time", "General Maintenance Time", "Global Message Transfer", "Ground Movement Time"],
+                answer: "Greenwich Mean Time"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'HOTAC'?",
+                options: ["Hotel accommodation", "Hot air conditioning", "High occupancy aircraft", "Hourly operational tracking"],
+                answer: "Hotel accommodation"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'LMC' stand for?",
+                options: ["Last minute change", "Load management control", "Landing minimums chart", "Luggage movement control"],
+                answer: "Last minute change"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'LRP'?",
+                options: ["Late reporting passenger", "Long range planning", "Luggage retrieval process", "Landing reference point"],
+                answer: "Late reporting passenger"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'MCO' stand for in airline context?",
+                options: ["Miscellaneous sales receipt", "Maintenance check order", "Minimum cabin occupancy", "Maximum cargo operation"],
+                answer: "Miscellaneous sales receipt"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'MEDA'?",
+                options: ["Passenger with medical condition", "Medical evacuation data", "Maintenance equipment data", "Meteorological data analysis"],
+                answer: "Passenger with medical condition"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'OSI' stand for?",
+                options: ["Other service information", "Operational status indicator", "Onboard systems interface", "Official security instruction"],
+                answer: "Other service information"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'PAD'?",
+                options: ["Staff passenger", "Passenger assistance device", "Pre-arrival documentation", "Post-arrival departure"],
+                answer: "Staff passenger"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'PAP' stand for?",
+                options: ["Passenger", "Pre-arrival processing", "Post-arrival procedure", "Passenger assistance program"],
+                answer: "Passenger"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'PETC'?",
+                options: ["Live animal or pet in cabin", "Passenger emergency tracking code", "Pre-embarkation temperature check", "Post-embarkation transfer code"],
+                answer: "Live animal or pet in cabin"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'PIL' stand for?",
+                options: ["Passenger information list", "Pilot in command", "Pre-inspection log", "Post-landing inspection"],
+                answer: "Passenger information list"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'PNL'?",
+                options: ["Passenger name list", "Pilot navigation log", "Pre-notification list", "Post-notification log"],
+                answer: "Passenger name list"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'PTM' stand for?",
+                options: ["Passenger Transfer List", "Pre-takeoff message", "Post-takeoff monitoring", "Passenger tracking module"],
+                answer: "Passenger Transfer List"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'REG'?",
+                options: ["Registration of aircraft", "Regional emergency gate", "Ramp equipment guide", "Routine engine check"],
+                answer: "Registration of aircraft"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'RMKS' stand for?",
+                options: ["Remarks", "Ramp markings", "Route modifications", "Risk management system"],
+                answer: "Remarks"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'RQST'?",
+                options: ["Request", "Required", "Rescue", "Restricted"],
+                answer: "Request"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'SSR' stand for?",
+                options: ["Special service request", "Standard security requirement", "System status report", "Scheduled service route"],
+                answer: "Special service request"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'SML'?",
+                options: ["Special meal request", "Standard meal list", "System maintenance log", "Security monitoring level"],
+                answer: "Special meal request"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'SOM' stand for?",
+                options: ["Seat occupied message", "System operations manual", "Standard operating method", "Security operations module"],
+                answer: "Seat occupied message"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'STA'?",
+                options: ["Scheduled time of arrival", "Standard terminal arrival", "System technical assessment", "Security threat analysis"],
+                answer: "Scheduled time of arrival"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'STN' stand for?",
+                options: ["Station", "Standard", "System", "Status"],
+                answer: "Station"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'TBA'?",
+                options: ["To be advised", "To be announced", "Time before arrival", "Technical boarding assessment"],
+                answer: "To be advised"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'TCI' stand for?",
+                options: ["Through check-in", "Technical crew instruction", "Time change indicator", "Terminal control interface"],
+                answer: "Through check-in"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'TKT'?",
+                options: ["Ticket", "Takeoff", "Technical", "Tracking"],
+                answer: "Ticket"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'TOB' stand for?",
+                options: ["Total on board", "Time of boarding", "Takeoff briefing", "Technical operations base"],
+                answer: "Total on board"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'TOD'?",
+                options: ["Ticket on departure", "Time of departure", "Takeoff distance", "Technical operations division"],
+                answer: "Ticket on departure"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'WCHC' indicate?",
+                options: ["Wheelchair - totally immobile", "Wheelchair - assist to/from aircraft", "Wheelchair - assist on steps", "Wheelchair - reserved"],
+                answer: "Wheelchair - totally immobile"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What is the meaning of 'WCHS'?",
+                options: ["Wheelchair - assist on steps", "Wheelchair - totally immobile", "Wheelchair - assist to/from aircraft", "Wheelchair - reserved"],
+                answer: "Wheelchair - assist on steps"
+            },
+            {
+                category: "AIRIMP Codes",
+                question: "What does 'YP' stand for?",
+                options: ["Young person", "Yearly pass", "Yield percentage", "Yard personnel"],
+                answer: "Young person"
+            },
+            
+            // Day and Month Codes - ALL from PDF page 5
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter IATA code for Monday?",
+                options: ["MON", "MO", "1", "MND"],
+                answer: "MON"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter IATA code for Tuesday?",
+                options: ["TUE", "TU", "2", "TSD"],
+                answer: "TUE"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter IATA code for Wednesday?",
+                options: ["WED", "WE", "3", "WDN"],
+                answer: "WED"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter IATA code for Thursday?",
+                options: ["THU", "TH", "4", "THR"],
+                answer: "THU"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter IATA code for Friday?",
+                options: ["FRI", "FR", "5", "FRD"],
+                answer: "FRI"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter IATA code for Saturday?",
+                options: ["SAT", "SA", "6", "STD"],
+                answer: "SAT"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter IATA code for Sunday?",
+                options: ["SUN", "SU", "7", "SND"],
+                answer: "SUN"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the two-letter abbreviation for Monday?",
+                options: ["MO", "MON", "1", "MND"],
+                answer: "MO"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the two-letter abbreviation for Tuesday?",
+                options: ["TU", "TUE", "2", "TSD"],
+                answer: "TU"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the two-letter abbreviation for Wednesday?",
+                options: ["WE", "WED", "3", "WDN"],
+                answer: "WE"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the two-letter abbreviation for Thursday?",
+                options: ["TH", "THU", "4", "THR"],
+                answer: "TH"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the two-letter abbreviation for Friday?",
+                options: ["FR", "FRI", "5", "FRD"],
+                answer: "FR"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the two-letter abbreviation for Saturday?",
+                options: ["SA", "SAT", "6", "STD"],
+                answer: "SA"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the two-letter abbreviation for Sunday?",
+                options: ["SU", "SUN", "7", "SND"],
+                answer: "SU"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the numeric code for Monday?",
+                options: ["1", "MON", "MO", "2"],
+                answer: "1"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the numeric code for Tuesday?",
+                options: ["2", "TUE", "TU", "3"],
+                answer: "2"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the numeric code for Wednesday?",
+                options: ["3", "WED", "WE", "4"],
+                answer: "3"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the numeric code for Thursday?",
+                options: ["4", "THU", "TH", "5"],
+                answer: "4"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the numeric code for Friday?",
+                options: ["5", "FRI", "FR", "6"],
+                answer: "5"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the numeric code for Saturday?",
+                options: ["6", "SAT", "SA", "7"],
+                answer: "6"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the numeric code for Sunday?",
+                options: ["7", "SUN", "SU", "1"],
+                answer: "7"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for January?",
+                options: ["JAN", "1", "JAN", "JNU"],
+                answer: "JAN"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for February?",
+                options: ["FEB", "2", "FEB", "FBR"],
+                answer: "FEB"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for March?",
+                options: ["MAR", "3", "MAR", "MRC"],
+                answer: "MAR"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for April?",
+                options: ["APR", "4", "APR", "APL"],
+                answer: "APR"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for May?",
+                options: ["MAY", "5", "MAY", "MAI"],
+                answer: "MAY"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for June?",
+                options: ["JUN", "6", "JUN", "JNE"],
+                answer: "JUN"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for July?",
+                options: ["JUL", "7", "JUL", "JLY"],
+                answer: "JUL"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for August?",
+                options: ["AUG", "8", "AUG", "AGT"],
+                answer: "AUG"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for September?",
+                options: ["SEP", "9", "SEP", "SEB"],
+                answer: "SEP"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for October?",
+                options: ["OCT", "10", "OCT", "OTR"],
+                answer: "OCT"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for November?",
+                options: ["NOV", "11", "NOV", "NVR"],
+                answer: "NOV"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "What is the three-letter code for December?",
+                options: ["DEC", "12", "DEC", "DCR"],
+                answer: "DEC"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "How would the date October 31, 2025, be written in the standard aviation format (DDMMMYY)?",
+                options: ["31OCT25", "OCT3125", "103125", "25OCT31"],
+                answer: "31OCT25"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "How would the date February 14, 2024 be written in aviation format?",
+                options: ["14FEB24", "FEB1424", "21424", "24FEB14"],
+                answer: "14FEB24"
+            },
+            {
+                category: "Day and Month Codes",
+                question: "A flight schedule shows a flight operating on '1234567'. What does this mean?",
+                options: ["The flight operates every day of the week", "The flight operates only on weekdays", "The flight operates only on weekends", "The flight operates on alternating days"],
+                answer: "The flight operates every day of the week"
+            },
+            
+            // Phonetic Alphabet - ALL 26 letters from PDF page 6
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'A'?",
+                options: ["Alpha", "Apple", "Adam", "America"],
+                answer: "Alpha"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'B'?",
+                options: ["Bravo", "Beta", "Baker", "Boston"],
+                answer: "Bravo"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'C'?",
+                options: ["Charlie", "Coca", "Canada", "Cairo"],
+                answer: "Charlie"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'D'?",
+                options: ["Delta", "David", "Denmark", "Dallas"],
+                answer: "Delta"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'E'?",
+                options: ["Echo", "Edward", "England", "Egypt"],
+                answer: "Echo"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'F'?",
+                options: ["Foxtrot", "Frank", "Florida", "Finland"],
+                answer: "Foxtrot"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'G'?",
+                options: ["Golf", "Gamma", "George", "Gulf"],
+                answer: "Golf"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'H'?",
+                options: ["Hotel", "Henry", "Hawaii", "Havana"],
+                answer: "Hotel"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'I'?",
+                options: ["India", "Ida", "Italy", "Istanbul"],
+                answer: "India"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'J'?",
+                options: ["Juliet", "John", "Japan", "Jakarta"],
+                answer: "Juliet"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'K'?",
+                options: ["Kilo", "King", "Kilogram", "Kansas"],
+                answer: "Kilo"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'L'?",
+                options: ["Lima", "Lewis", "London", "Lisbon"],
+                answer: "Lima"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'M'?",
+                options: ["Mike", "Mary", "Mexico", "Madrid"],
+                answer: "Mike"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'N'?",
+                options: ["November", "Nancy", "Norway", "Nairobi"],
+                answer: "November"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'O'?",
+                options: ["Oscar", "Otto", "Ontario", "Oslo"],
+                answer: "Oscar"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'P'?",
+                options: ["Papa", "Peter", "Pacific", "Paris"],
+                answer: "Papa"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'Q'?",
+                options: ["Quebec", "Queen", "Quebec", "Quito"],
+                answer: "Quebec"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'R'?",
+                options: ["Romeo", "Robert", "Rome", "Rio"],
+                answer: "Romeo"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'S'?",
+                options: ["Sierra", "Sam", "Spain", "Seoul"],
+                answer: "Sierra"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'T'?",
+                options: ["Tango", "Tom", "Texas", "Tokyo"],
+                answer: "Tango"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'U'?",
+                options: ["Uniform", "Union", "United", "Uruguay"],
+                answer: "Uniform"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'V'?",
+                options: ["Victor", "Violet", "Victoria", "Vienna"],
+                answer: "Victor"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'W'?",
+                options: ["Whiskey", "William", "Washington", "Warsaw"],
+                answer: "Whiskey"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'X'?",
+                options: ["X-ray", "Xavier", "Xylophone", "Xian"],
+                answer: "X-ray"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "What is the phonetic word for the letter 'Y'?",
+                options: ["Yankee", "Young", "Yokohama", "Yemen"],
+                answer: "Yankee"
+            },
+            {
+                category: "Phonetic Alphabet",
+                question: "Which phonetic word represents the letter 'Z'?",
+                options: ["Zulu", "Zebra", "Zanzibar", "Zurich"],
+                answer: "Zulu"
+            },
+            
+            // Aviation Terminology - ALL from PDF pages 10-11
+            {
+                category: "Aviation Terminology",
+                question: "What is the definition of 'Airside' at an airport?",
+                options: ["Area restricted to employees with security passes and passengers with valid documents", "Public areas of the airport", "Areas where aircraft are stored", "Runways and taxiways only"],
+                answer: "Area restricted to employees with security passes and passengers with valid documents"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What does ATC stand for?",
+                options: ["Air Traffic Control", "Air Transport Committee", "Aircraft Technical Control", "Aviation Traffic Center"],
+                answer: "Air Traffic Control"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is a 'Slot Time' in aviation?",
+                options: ["Time allocated by ATC for an aircraft to be airborne", "Time when passengers should be at the gate", "Time when baggage should be loaded", "Time when catering should be delivered"],
+                answer: "Time allocated by ATC for an aircraft to be airborne"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is a 'Jet Bridge' also known as?",
+                options: ["Air Bridge", "Passenger Tunnel", "Boarding Corridor", "Aircraft Connector"],
+                answer: "Air Bridge"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "In aviation, what does 'Leg' or 'Sector' refer to?",
+                options: ["The next destination an aircraft will fly to", "The distance between two airports", "The part of the aircraft where cargo is stored", "The crew rest area on long flights"],
+                answer: "The next destination an aircraft will fly to"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is an 'Air Stair'?",
+                options: ["Retractable passenger steps built into an aircraft", "Stairs leading to the aircraft door from the terminal", "Emergency evacuation slides", "Steps used by maintenance crew"],
+                answer: "Retractable passenger steps built into an aircraft"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is the 'Apron' at an airport?",
+                options: ["Area for embarkation, disembarkation, loading, unloading and parking of aircraft", "The area where passengers wait to board", "The runway where aircraft take off and land", "The area where baggage is sorted"],
+                answer: "Area for embarkation, disembarkation, loading, unloading and parking of aircraft"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is an 'APU' on an aircraft?",
+                options: ["Auxiliary Power Unit", "Additional Propulsion Unit", "Aircraft Power Unit", "Automatic Pilot Unit"],
+                answer: "Auxiliary Power Unit"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is the purpose of an 'ASU'?",
+                options: ["To start jet engines by providing pneumatic power", "To provide electrical power to the aircraft", "To supply water to the aircraft", "To load baggage onto the aircraft"],
+                answer: "To start jet engines by providing pneumatic power"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What does 'GPU' stand for?",
+                options: ["Ground Power Unit", "General Power Unit", "Ground Propulsion Unit", "Generator Power Unit"],
+                answer: "Ground Power Unit"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is 'FEP'?",
+                options: ["Fixed Electrical Power", "Flight Emergency Procedure", "Fuel Efficiency Program", "Forward Equipment Panel"],
+                answer: "Fixed Electrical Power"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is a 'Wide Body' aircraft?",
+                options: ["An aircraft with more than one aisle between passenger seats", "An aircraft with extra-wide seats", "An aircraft with a wider wingspan", "An aircraft used for cargo only"],
+                answer: "An aircraft with more than one aisle between passenger seats"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is a 'Narrow Body' aircraft?",
+                options: ["An aircraft with a single aisle between passenger seats", "An aircraft with narrow seats", "An aircraft with a smaller wingspan", "An aircraft used for short-haul flights only"],
+                answer: "An aircraft with a single aisle between passenger seats"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "In aviation, what are 'Holds'?",
+                options: ["The lower compartments of an aircraft for baggage, cargo and mail", "Areas where aircraft wait before takeoff", "Delays due to air traffic congestion", "Storage areas in the terminal building"],
+                answer: "The lower compartments of an aircraft for baggage, cargo and mail"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is 'Bulk Load'?",
+                options: ["Bags, cargo and mail loaded directly into a cargo hold", "Loading done with wide body aircraft", "Loading using containers", "Loading oversized items"],
+                answer: "Bags, cargo and mail loaded directly into a cargo hold"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is 'Containerized Load'?",
+                options: ["Bags, cargo and mail loaded into containers or onto pallets", "Loading done with narrow body aircraft", "Loading directly into cargo holds", "Loading oversized items"],
+                answer: "Bags, cargo and mail loaded into containers or onto pallets"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is a 'Tug'?",
+                options: ["A vehicle used to push or tow non-motorized equipment or aircraft", "A type of aircraft", "A baggage handling system", "A type of cargo container"],
+                answer: "A vehicle used to push or tow non-motorized equipment or aircraft"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What does 'INOP' or 'U/S' mean?",
+                options: ["Inoperative or unserviceable", "In operation or under service", "International operation or universal service", "Inbound operation or unified system"],
+                answer: "Inoperative or unserviceable"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is a 'ULD'?",
+                options: ["Unit Load Device", "Universal Loading Device", "Unit Luggage Department", "Unified Loading Directive"],
+                answer: "Unit Load Device"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What is 'Landside' at an airport?",
+                options: ["The public areas of an airport", "The restricted areas of an airport", "The runway areas", "The cargo handling areas"],
+                answer: "The public areas of an airport"
+            },
+            {
+                category: "Aviation Terminology",
+                question: "What does 'Route' refer to in aviation?",
+                options: ["Where the aircraft will fly to after it leaves the current airport", "The path an aircraft takes during taxiing", "The airway used for navigation", "The scheduled flight path over multiple stops"],
+                answer: "Where the aircraft will fly to after it leaves the current airport"
+            },
+            
+            // Regulatory Authorities - ALL from PDF pages 14-15
+            {
+                category: "Regulatory Authorities",
+                question: "What does TTCAA stand for?",
+                options: ["Trinidad and Tobago Civil Aviation Authority", "Trinidad and Tobago Customs and Aviation Authority", "Trinidad and Tobago Commercial Aviation Administration", "Trinidad and Tobago Civil Air Authority"],
+                answer: "Trinidad and Tobago Civil Aviation Authority"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "What is the primary purpose of the FAA?",
+                options: ["Regulating aviation industry in the United States", "Managing flight schedules globally", "Setting international ticket prices", "Operating airports in the US"],
+                answer: "Regulating aviation industry in the United States"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "What does IATA stand for?",
+                options: ["International Air Transport Association", "International Aviation and Travel Association", "International Air Traffic Administration", "International Airport and Terminal Association"],
+                answer: "International Air Transport Association"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "Which organization is the United Nations agency for civil aviation?",
+                options: ["ICAO", "IATA", "FAA", "SITA"],
+                answer: "ICAO"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "What services does SITA provide?",
+                options: ["Global communications and data network for airlines", "Air traffic control services", "Aircraft maintenance", "Passenger security screening"],
+                answer: "Global communications and data network for airlines"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "Which body is responsible for ensuring companies comply with international and local aviation regulations in Trinidad and Tobago?",
+                options: ["TTCAA", "FAA", "IATA", "ICAO"],
+                answer: "TTCAA"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "Where is IATA's main headquarters located?",
+                options: ["Montreal", "Geneva", "London", "New York"],
+                answer: "Montreal"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "What is the main focus of ICAO?",
+                options: ["Ensuring compliance to rules and regulations governing air transport worldwide", "Setting airline ticket prices", "Operating international airports", "Training airline pilots"],
+                answer: "Ensuring compliance to rules and regulations governing air transport worldwide"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "Which organization provides and maintains computer equipment for check-in and flight displays?",
+                options: ["SITA", "IATA", "FAA", "ICAO"],
+                answer: "SITA"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "What year was IATA formed?",
+                options: ["1946", "1949", "1952", "1960"],
+                answer: "1946"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "What year was SITA formed?",
+                options: ["1949", "1946", "1952", "1960"],
+                answer: "1949"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "What is the full name of ICAO?",
+                options: ["International Civil Aviation Organisation", "International Commercial Aviation Organization", "International Civil Air Organization", "International Commercial Air Organisation"],
+                answer: "International Civil Aviation Organisation"
+            },
+            {
+                category: "Regulatory Authorities",
+                question: "What is the full name of SITA?",
+                options: ["Societe Internationales des Telecommunications Aeronautiques", "Society for International Travel and Aviation", "Standard International Travel Association", "Society of International Transport Authorities"],
+                answer: "Societe Internationales des Telecommunications Aeronautiques"
+            },
+            
+            // Control Authorities - ALL from PDF pages 16-17
+            {
+                category: "Control Authorities",
+                question: "Which authority checks that passengers are legally entitled to enter or leave Trinidad and Tobago?",
+                options: ["Immigration Division", "Customs and Excise", "AATT", "OCNU"],
+                answer: "Immigration Division"
+            },
+            {
+                category: "Control Authorities",
+                question: "What is the main concern of Customs and Excise officers at airports?",
+                options: ["Controlling goods and possessions being brought into or taken out of the country", "Checking passenger documents", "Ensuring flight safety", "Managing airport security"],
+                answer: "Controlling goods and possessions being brought into or taken out of the country"
+            },
+            {
+                category: "Control Authorities",
+                question: "What does AATT stand for?",
+                options: ["Airports Authority of Trinidad and Tobago", "Aviation Authority of Trinidad and Tobago", "Air Traffic Control of Trinidad and Tobago", "Aircraft Administration of Trinidad and Tobago"],
+                answer: "Airports Authority of Trinidad and Tobago"
+            },
+            {
+                category: "Control Authorities",
+                question: "Which organization is responsible for investigating the illegal use and sale of controlled substances at airports?",
+                options: ["OCNU", "Customs and Excise", "Immigration Division", "AATT"],
+                answer: "OCNU"
+            },
+            {
+                category: "Control Authorities",
+                question: "What does OCNU stand for?",
+                options: ["Organized Crime and Narcotics Unit", "Official Customs and Narcotics Unit", "Organized Crime and National Unity", "Official Control and Narcotics Unit"],
+                answer: "Organized Crime and Narcotics Unit"
+            },
+            {
+                category: "Control Authorities",
+                question: "Which authority controls airside access for passengers, staff and vehicles?",
+                options: ["AATT", "Immigration Division", "Customs and Excise", "OCNU"],
+                answer: "AATT"
+            },
+            {
+                category: "Control Authorities",
+                question: "What is the primary responsibility of Immigration Officers at airports?",
+                options: ["Checking validity and authenticity of passenger documents for entry or exit", "Controlling duty-free goods", "Investigating illegal substances", "Managing airport security"],
+                answer: "Checking validity and authenticity of passenger documents for entry or exit"
+            },
+            {
+                category: "Control Authorities",
+                question: "Which authority ensures that duty-free goods sold at airports are exported intact?",
+                options: ["Customs and Excise", "Immigration Division", "AATT", "OCNU"],
+                answer: "Customs and Excise"
+            },
+            {
+                category: "Control Authorities",
+                question: "What strict rules does AATT lay down?",
+                options: ["Rules for the issue of airport identity passes, vehicle permits, and airside driver's permits", "Rules for aircraft maintenance", "Rules for passenger behavior", "Rules for airline scheduling"],
+                answer: "Rules for the issue of airport identity passes, vehicle permits, and airside driver's permits"
+            },
+            {
+                category: "Control Authorities",
+                question: "Which organization is responsible for intelligence related to the distribution/sale of pornographic material?",
+                options: ["OCNU", "Customs and Excise", "Immigration Division", "AATT"],
+                answer: "OCNU"
+            },
+            {
+                category: "Control Authorities",
+                question: "What is the full name of the Immigration Division?",
+                options: ["Trinidad and Tobago Immigration Division", "Trinidad and Tobago International Division", "Trinidad and Tobago Immigration Department", "Trinidad and Tobago International Migration Division"],
+                answer: "Trinidad and Tobago Immigration Division"
+            },
+            {
+                category: "Control Authorities",
+                question: "What is the full name of the Customs authority?",
+                options: ["Customs and Excise", "Customs and Border Protection", "Customs and Immigration", "Customs and Trade Division"],
+                answer: "Customs and Excise"
+            }
+        ];
+
+        // Shuffle the question pool to randomize order
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize quiz variables
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+        let shuffledQuestions = [];
+        let answerSubmitted = false;
+        
+        // DOM elements
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedback = document.getElementById('feedback');
+        const currentQuestionElement = document.getElementById('current-question');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const currentScoreElement = document.getElementById('current-score');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const resultContainer = document.getElementById('result-container');
+        const finalScoreElement = document.getElementById('final-score');
+        const resultMessage = document.getElementById('result-message');
+        const categoryBreakdown = document.getElementById('category-breakdown');
+        const restartBtn = document.getElementById('restart-btn');
+        const quizProgress = document.getElementById('quiz-progress');
+        const progressPercent = document.getElementById('progress-percent');
+        
+        // Initialize the quiz
+        function initQuiz() {
+            // Shuffle questions and select 20
+            shuffledQuestions = shuffleArray([...questionPool]).slice(0, 20);
+            
+            // Reset variables
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = new Array(shuffledQuestions.length).fill(null);
+            answerSubmitted = false;
+            
+            // Update UI
+            currentScoreElement.textContent = score;
+            totalQuestionsElement.textContent = shuffledQuestions.length;
+            
+            // Hide result container and show question container
+            resultContainer.style.display = 'none';
+            document.querySelector('.question-container').style.display = 'block';
+            document.querySelector('.stats').style.display = 'flex';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            
+            // Reset buttons
+            submitBtn.style.display = 'none';
+            nextBtn.style.display = 'block';
+            prevBtn.disabled = true;
+            
+            // Update progress bar
+            updateProgressBar();
+            
+            // Load first question
+            loadQuestion();
+        }
+        
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentQuestionIndex + 1) / shuffledQuestions.length) * 100;
+            quizProgress.style.width = `${progress}%`;
+            progressPercent.textContent = Math.round(progress);
+        }
+        
+        // Load a question
+        function loadQuestion() {
+            const currentQuestion = shuffledQuestions[currentQuestionIndex];
+            
+            questionText.textContent = currentQuestion.question;
+            
+            // Update question counter
+            currentQuestionElement.textContent = currentQuestionIndex + 1;
+            
+            // Clear options container
+            optionsContainer.innerHTML = '';
+            
+            // Shuffle the options for this question
+            const shuffledOptions = shuffleArray([...currentQuestion.options]);
+            
+            // Create option elements
+            shuffledOptions.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                optionElement.textContent = option;
+                
+                // Check if this option was previously selected
+                if (userAnswers[currentQuestionIndex] === option) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.addEventListener('click', () => selectOption(optionElement, option));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Reset feedback
+            feedback.style.display = 'none';
+            feedback.className = 'feedback';
+            
+            // Update buttons
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === shuffledQuestions.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+            } else {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            }
+            
+            // Update progress bar
+            updateProgressBar();
+            
+            answerSubmitted = false;
+        }
+        
+        // Select an option
+        function selectOption(optionElement, option) {
+            if (answerSubmitted) return;
+            
+            // Remove selected class from all options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            optionElement.classList.add('selected');
+            
+            // Store user's answer
+            userAnswers[currentQuestionIndex] = option;
+            
+            // Check if answer is correct
+            const currentQuestion = shuffledQuestions[currentQuestionIndex];
+            const isCorrect = option === currentQuestion.answer;
+            
+            // Update score if correct
+            if (isCorrect) {
+                score++;
+                currentScoreElement.textContent = score;
+            }
+            
+            // Show feedback
+            feedback.textContent = isCorrect 
+                ? 'Correct! Well done.' 
+                : `Incorrect. The correct answer is: ${currentQuestion.answer}`;
+            feedback.className = isCorrect ? 'feedback correct' : 'feedback incorrect';
+            feedback.style.display = 'block';
+            
+            // Highlight correct and incorrect options
+            document.querySelectorAll('.option').forEach(opt => {
+                if (opt.textContent === currentQuestion.answer) {
+                    opt.classList.add('correct');
+                } else if (opt.textContent === option && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+                opt.style.pointerEvents = 'none';
+            });
+            
+            answerSubmitted = true;
+        }
+        
+        // Navigate to next question
+        function nextQuestion() {
+            if (currentQuestionIndex < shuffledQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            }
+        }
+        
+        // Navigate to previous question
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+        
+        // Submit the quiz
+        function submitQuiz() {
+            // Calculate final score
+            const finalScore = Math.round((score / shuffledQuestions.length) * 100);
+            finalScoreElement.textContent = `${finalScore}%`;
+            
+            // Set result message based on score
+            if (finalScore >= 90) {
+                resultMessage.textContent = "Outstanding! You have excellent knowledge of aviation terminology.";
+            } else if (finalScore >= 80) {
+                resultMessage.textContent = "Great job! You have a strong understanding of aviation terminology.";
+            } else if (finalScore >= 70) {
+                resultMessage.textContent = "Good work! You have a solid foundation in aviation terminology.";
+            } else if (finalScore >= 60) {
+                resultMessage.textContent = "Not bad! You have basic knowledge but could use more study.";
+            } else {
+                resultMessage.textContent = "Keep studying! Review the aviation terminology booklet and try again.";
+            }
+            
+            // Calculate category scores
+            const categoryScores = {};
+            const categoryTotals = {};
+            
+            shuffledQuestions.forEach((question, index) => {
+                const category = question.category;
+                if (!categoryScores[category]) {
+                    categoryScores[category] = 0;
+                    categoryTotals[category] = 0;
+                }
+                
+                categoryTotals[category]++;
+                
+                if (userAnswers[index] === question.answer) {
+                    categoryScores[category]++;
+                }
+            });
+            
+            // Display category breakdown
+            categoryBreakdown.innerHTML = '';
+            for (const category in categoryScores) {
+                const categoryScore = categoryScores[category];
+                const categoryTotal = categoryTotals[category];
+                const percentage = Math.round((categoryScore / categoryTotal) * 100);
+                
+                const categoryElement = document.createElement('div');
+                categoryElement.classList.add('category-score');
+                
+                categoryElement.innerHTML = `
+                    <div class="category-name">${category}</div>
+                    <div>${categoryScore}/${categoryTotal} (${percentage}%)</div>
+                    <div class="category-progress-bar">
+                        <div class="category-progress" style="width: ${percentage}%"></div>
+                    </div>
+                `;
+                
+                categoryBreakdown.appendChild(categoryElement);
+            }
+            
+            // Hide question container and show result container
+            document.querySelector('.question-container').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            resultContainer.style.display = 'block';
+        }
+        
+        // Event listeners
+        nextBtn.addEventListener('click', nextQuestion);
+        prevBtn.addEventListener('click', prevQuestion);
+        submitBtn.addEventListener('click', submitQuiz);
+        restartBtn.addEventListener('click', initQuiz);
+        
+        // Initialize the quiz when the page loads
+        window.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
